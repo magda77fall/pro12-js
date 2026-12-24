@@ -1,31 +1,23 @@
-function lessonB(value) {
-  if (typeof value !== "string") {
-    alert("Аргумент должен быть строкой.");
-    return;
+const arr = [];
+arr.push("12345", "23456", "34567", "45678", "56789", "20123", "98765");
+
+for (const value of arr) {
+  if (value.startsWith("2") || value.startsWith("4")) {
+    console.log(value);
   }
-
-  const trimmedValue = value.trim();
-  const characters = Array.from(trimmedValue);
-
-  if (characters.length > 30) {
-    return characters.slice(0, 30).join("") + "...";
-  }
-
-  return trimmedValue;
 }
 
-let result;
-while (typeof result !== "string") {
-  const bool = confirm("Выберите ответ: ok - строка, отмена - число");
-  const length = confirm("Выберите ответ: ok - больше 30, отмена - меньше 30");
-  const valueString = length
-    ? "1 234 567 8 910 1 234 567 8 910 1 234 567 8 1 234 567 8 910"
-    : "1 234 567 8 1 234 567 8";
-  const value = bool
-    ? valueString
-    : Number(valueString.replace(/\s/g, ""));
+for (let number = 2; number <= 100; number++) {
+  let isPrime = true;
 
-  result = lessonB(value);
+  for (let divisor = 2; divisor * divisor <= number; divisor++) {
+    if (number % divisor === 0) {
+      isPrime = false;
+      break;
+    }
+  }
+
+  if (isPrime) {
+    console.log(number + " - Делители этого числа: 1 и " + number);
+  }
 }
-
-console.log(result);
