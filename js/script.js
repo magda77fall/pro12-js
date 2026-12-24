@@ -1,12 +1,24 @@
-const num = 266219;
+const week = [
+  "Понедельник",
+  "Вторник",
+  "Среда",
+  "Четверг",
+  "Пятница",
+  "Суббота",
+  "Воскресенье",
+];
 
-let numbers = num.toString().split("");
+const todayIndex = (new Date().getDay() + 6) % 7;
+const days = document.getElementById("week").getElementsByTagName("span");
 
-let resultNum = 1;
-for (let i = 0; i < numbers.length; i++) {
-  resultNum *= numbers[i];
-}
-console.log(resultNum);
+week.forEach(function (day, index) {
+  days[index].textContent = day;
 
-resultNum **= 3;
-console.log(resultNum.toString().slice(0, 2));
+  if (index >= 5) {
+    days[index].style.fontStyle = "italic";
+  }
+
+  if (index === todayIndex) {
+    days[index].style.fontWeight = "bold";
+  }
+});
