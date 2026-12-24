@@ -1,70 +1,31 @@
-let lang = confirm("Выберите язык: ok - Русский, отмена - English");
-if (lang) {
-  lang = "ru";
-} else {
-  lang = "en";
+function lessonB(value) {
+  if (typeof value !== "string") {
+    alert("Аргумент должен быть строкой.");
+    return;
+  }
+
+  const trimmedValue = value.trim();
+  const characters = Array.from(trimmedValue);
+
+  if (characters.length > 30) {
+    return characters.slice(0, 30).join("") + "...";
+  }
+
+  return trimmedValue;
 }
 
-const days = "Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday";
-const ruDays =
-  "Понедельник, Вторник, Среда, Четверг, Пятница, Суббота, Воскресенье";
+let result;
+while (typeof result !== "string") {
+  const bool = confirm("Выберите ответ: ok - строка, отмена - число");
+  const length = confirm("Выберите ответ: ok - больше 30, отмена - меньше 30");
+  const valueString = length
+    ? "1 234 567 8 910 1 234 567 8 910 1 234 567 8 1 234 567 8 910"
+    : "1 234 567 8 1 234 567 8";
+  const value = bool
+    ? valueString
+    : Number(valueString.replace(/\s/g, ""));
 
-if (lang === "ru") {
-  console.log(ruDays);
-} else {
-  console.log(days);
+  result = lessonB(value);
 }
 
-switch (lang) {
-  case "ru":
-    console.log(ruDays);
-    break;
-  default:
-    console.log(days);
-}
-
-const daysByLanguage = {
-  en: [
-    "Monday",
-    "Tuesday",
-    "Wednesday",
-    "Thursday",
-    "Friday",
-    "Saturday",
-    "Sunday",
-  ],
-  ru: [
-    "Понедельник",
-    "Вторник",
-    "Среда",
-    "Четверг",
-    "Пятница",
-    "Суббота",
-    "Воскресенье",
-  ],
-};
-
-console.log(daysByLanguage[lang].join(", "));
-
-let bool1 = confirm("Вы Артем?");
-let bool2 = confirm("Вы Александр?");
-
-let namePerson;
-
-if (bool1 === false && bool2 === false) {
-  namePerson = prompt("Введите ваше имя");
-} else if (bool1 === true && bool2 === true) {
-  namePerson = prompt("У вас не может быть два имени, Введите ваше имя");
-} else if (bool1 === true && bool2 === false) {
-  namePerson = "Артем";
-} else {
-  namePerson = "Александр";
-}
-
-const personRole =
-  namePerson === "Артем"
-    ? "директор"
-    : namePerson === "Александр"
-      ? "преподаватель"
-      : "студент";
-console.log(personRole);
+console.log(result);
